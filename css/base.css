@@ -1,0 +1,310 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(254, 243, 199, 0.72) 0%, transparent 36%),
+    radial-gradient(circle at 92% 18%, rgba(224, 242, 254, 0.85) 0%, transparent 38%),
+    radial-gradient(circle at 18% 82%, rgba(209, 250, 229, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 85% 88%, rgba(255, 228, 230, 0.45) 0%, transparent 35%),
+    var(--bg-cream);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-theme="night"] body {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 88% 20%, rgba(251, 191, 36, 0.09) 0%, transparent 35%),
+    radial-gradient(circle at 20% 82%, rgba(52, 211, 153, 0.10) 0%, transparent 40%),
+    var(--bg-cream);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--sky-dark);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.app-root {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding-block: 18px 48px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 22px rgba(14, 165, 233, 0.34);
+}
+
+.btn-coral {
+  background: linear-gradient(135deg, #FF7A59 0%, #F43F5E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.25);
+}
+
+.btn-mint {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+}
+
+.btn-sun {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  color: #451A03;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.26);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--sky);
+  background: var(--bg-soft-sky);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--ink);
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.86rem;
+}
+
+.btn-lg {
+  padding: 13px 24px;
+  font-size: 1.03rem;
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.badge--sky { background: var(--sky-soft); color: var(--sky-dark); }
+.badge--mint { background: var(--mint-soft); color: var(--mint-dark); }
+.badge--sun { background: var(--sun-soft); color: var(--sun-dark); }
+.badge--coral { background: var(--coral-soft); color: var(--coral-dark); }
+.badge--lavender { background: var(--lavender-soft); color: #A78BFA; }
+html[data-theme="day"] .badge--lavender { color: #6D28D9; }
+
+/* Native Dialogs */
+.app-dialog {
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  max-width: min(560px, calc(100vw - 24px));
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+
+.app-dialog--wide {
+  max-width: min(760px, calc(100vw - 24px));
+}
+
+.app-dialog--lightbox {
+  max-width: min(1160px, calc(100vw - 20px));
+  max-height: calc(100vh - 20px);
+}
+
+.app-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+}
+
+.dialog-card {
+  background: var(--surface);
+  border: 2px solid var(--sky-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  color: var(--ink);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dialog-title {
+  font-size: 1.2rem;
+}
+
+.dialog-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-soft-sky);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+}
+
+.dialog-close:hover {
+  background: var(--coral-soft);
+  color: var(--coral-dark);
+}
+
+.dialog-message {
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 12px;
+  }
+
+  .app-root {
+    padding-block: 14px 36px;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+}
