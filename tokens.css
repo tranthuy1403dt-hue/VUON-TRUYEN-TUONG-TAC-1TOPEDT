@@ -1,0 +1,107 @@
+:root {
+  /* Fonts */
+  --font-display: 'Quicksand', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  /* Background & Surfaces */
+  --bg-cream: #FFFDF7;
+  --bg-soft-sky: #F0F9FF;
+  --bg-soft-mint: #ECFDF5;
+  --bg-soft-sun: #FFFBEB;
+  --bg-soft-coral: #FFF1F2;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+
+  /* Text & Borders */
+  --ink: #1E293B;
+  --ink-muted: #475569;
+  --ink-subtle: #64748B;
+  --border-soft: #E2E8F0;
+  --border-warm: #FDE68A;
+
+  /* Vibrant Pastel + Cheerful Accents */
+  --sky: #0EA5E9;
+  --sky-dark: #0284C7;
+  --sky-soft: #E0F2FE;
+
+  --mint: #10B981;
+  --mint-dark: #059669;
+  --mint-soft: #D1FAE5;
+
+  --sun: #F59E0B;
+  --sun-bright: #FBBF24;
+  --sun-dark: #B45309;
+  --sun-soft: #FEF3C7;
+
+  --coral: #F43F5E;
+  --coral-warm: #FF7A59;
+  --coral-dark: #E11D48;
+  --coral-soft: #FFE4E6;
+
+  --lavender: #8B5CF6;
+  --lavender-soft: #EDE9FE;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 6px 18px rgba(14, 165, 233, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 30px rgba(14, 165, 233, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.10);
+
+  /* Layout */
+  --container-max: 1240px;
+  --header-height: 70px;
+
+  /* Motion */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Chế độ Ban đêm / Bảo vệ mắt dịu nhẹ cho học sinh */
+html[data-theme="night"] {
+  --bg-cream: #0F172A;
+  --bg-soft-sky: #1E293B;
+  --bg-soft-mint: #122B24;
+  --bg-soft-sun: #2A2010;
+  --bg-soft-coral: #2D161E;
+  --surface: #1E293B;
+  --surface-elevated: #273449;
+
+  --ink: #F1F5F9;
+  --ink-muted: #CBD5E1;
+  --ink-subtle: #94A3B8;
+  --border-soft: #334155;
+  --border-warm: #854D0E;
+
+  --sky: #38BDF8;
+  --sky-dark: #7DD3FC;
+  --sky-soft: #172E4A;
+
+  --mint: #34D399;
+  --mint-dark: #6EE7B7;
+  --mint-soft: #123D32;
+
+  --sun: #FBBF24;
+  --sun-bright: #F59E0B;
+  --sun-dark: #FDE68A;
+  --sun-soft: #422A07;
+
+  --coral: #FB7185;
+  --coral-warm: #FB7185;
+  --coral-dark: #FDA4AF;
+  --coral-soft: #4C1222;
+
+  --lavender-soft: #2E1F5E;
+
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.52);
+}

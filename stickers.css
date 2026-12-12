@@ -1,0 +1,133 @@
+/* Lớp sticker trang trí nền và viền giao diện (tuyệt đối không cản click và không che tranh) */
+.bg-sticker-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.08));
+}
+
+.bg-sticker-item {
+  position: absolute;
+  opacity: 0.72;
+}
+
+/* Vị trí sticker nền ở rìa màn hình */
+.bg-pos-1 { top: 88px; left: 2%; }
+.bg-pos-2 { top: 130px; right: 2.5%; }
+.bg-pos-3 { top: 38%; left: 1.4%; }
+.bg-pos-4 { top: 44%; right: 1.6%; }
+.bg-pos-5 { bottom: 14%; left: 2.8%; }
+.bg-pos-6 { bottom: 12%; right: 2.8%; }
+.bg-pos-7 { top: 24%; left: 6.5%; opacity: 0.55; }
+.bg-pos-8 { top: 68%; right: 5.5%; opacity: 0.55; }
+
+/* Sticker gắn góc thẻ / khung tiêu đề */
+.corner-sticker {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.corner-sticker--tl { top: -14px; left: -12px; }
+.corner-sticker--tr { top: -14px; right: -12px; }
+.corner-sticker--bl { bottom: -14px; left: -12px; }
+.corner-sticker--br { bottom: -14px; right: -12px; }
+
+/* Chuyển động nhẹ nhàng */
+@keyframes stickerFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+@keyframes stickerSway {
+  0%, 100% { transform: rotate(-6deg) translateY(0px); }
+  50% { transform: rotate(7deg) translateY(-4px); }
+}
+
+@keyframes stickerTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.14) rotate(12deg); opacity: 1; }
+}
+
+@keyframes stickerSpinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes stickerDrift {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(10px) translateY(-5px); }
+}
+
+.anim-float { animation: stickerFloat 5.2s ease-in-out infinite; }
+.anim-sway { animation: stickerSway 4.6s ease-in-out infinite; }
+.anim-twinkle { animation: stickerTwinkle 3.4s ease-in-out infinite; }
+.anim-spin-slow { animation: stickerSpinSlow 24s linear infinite; }
+.anim-drift { animation: stickerDrift 7s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.6s; }
+.delay-2 { animation-delay: 1.4s; }
+.delay-3 { animation-delay: 2.1s; }
+
+/* Rìa sticker hai bên khung đọc truyện trên màn hình lớn */
+.reader-stage-wrap {
+  position: relative;
+}
+
+.reader-rail-sticker {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.reader-rail-sticker--left-top { top: 24px; left: -56px; }
+.reader-rail-sticker--left-bot { bottom: 42px; left: -50px; }
+.reader-rail-sticker--right-top { top: 36px; right: -56px; }
+.reader-rail-sticker--right-bot { bottom: 28px; right: -52px; }
+
+@media (max-width: 1120px) {
+  .reader-rail-sticker {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .bg-sticker-item {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+
+  .bg-pos-3,
+  .bg-pos-4,
+  .bg-pos-7,
+  .bg-pos-8 {
+    display: none;
+  }
+
+  .corner-sticker {
+    transform: scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-sway,
+  .anim-twinkle,
+  .anim-spin-slow,
+  .anim-drift {
+    animation: none !important;
+  }
+}

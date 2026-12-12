@@ -1,0 +1,579 @@
+/* ==================== STAGE WRAPPER & BUBBLE LAYER (TYPE 1) ==================== */
+.comic-image-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  container-type: inline-size;
+}
+
+.comic-stage-inner {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  border-radius: inherit;
+}
+
+.comic-stage-inner--clickable {
+  cursor: pointer;
+}
+
+.comic-image-box .comic-stage-inner > img,
+.bubble-editor-canvas .comic-stage-inner > img,
+.lightbox-stage-inner > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.comic-image-box--fit .comic-stage-inner > img {
+  max-height: calc(100vh - 260px);
+  object-fit: contain;
+}
+
+.bubble-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 4;
+  transition: opacity 0.25s ease;
+}
+
+.bubble-layer.is-all-hidden {
+  opacity: 0;
+}
+
+.bubble-layer.is-adjusting .comic-bubble {
+  pointer-events: auto;
+  cursor: grab;
+  outline: 2px dashed var(--coral);
+  outline-offset: 2px;
+  user-select: none;
+  touch-action: none;
+}
+
+.bubble-layer.is-adjusting .comic-bubble.is-dragging {
+  cursor: grabbing;
+  opacity: 0.92;
+  z-index: 16;
+}
+
+/* ==================== COMIC BUBBLES ==================== */
+.comic-bubble {
+  position: absolute;
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  transform: translate(-50%, -50%);
+  max-width: var(--bw, 34%);
+  min-width: 14%;
+  width: max-content;
+  z-index: 5;
+  line-height: 1.3;
+  font-family: 'Nunito', 'Quicksand', var(--font-body);
+  font-size: 13px;
+  font-size: clamp(9.5px, 1.48cqw, 13.8px);
+  font-weight: 700;
+  text-align: left;
+  word-break: break-word;
+  transition: opacity 0.22s ease, transform 0.28s var(--ease-bounce);
+}
+
+.comic-bubble.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -44%) scale(0.72);
+  pointer-events: none;
+}
+
+.comic-bubble.is-visible {
+  animation: bubblePopIn 0.34s var(--ease-bounce) both;
+}
+
+@keyframes bubblePopIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -42%) scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.comic-bubble-speaker {
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: 800;
+  padding: 0.05em 0.48em;
+  border-radius: 999px;
+  background: #EDE9FE;
+  color: #5B21B6;
+  margin-bottom: 0.18em;
+  margin-right: 0.35em;
+  letter-spacing: 0.01em;
+}
+
+.comic-bubble-text {
+  display: block;
+}
+
+/* Kiểu 1: Nói thường */
+.comic-bubble--speech {
+  background: rgba(255, 255, 255, 0.96);
+  color: #1E293B;
+  border: 2px solid #1E293B;
+  border-radius: 15px;
+  padding: 0.42em 0.72em;
+  box-shadow: 0 3px 0 rgba(30, 41, 59, 0.14), 0 6px 14px rgba(15, 23, 42, 0.12);
+}
+
+.comic-bubble--speech::before,
+.comic-bubble--speech::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.comic-bubble--speech.tail-none::before,
+.comic-bubble--speech.tail-none::after {
+  display: none;
+}
+
+.comic-bubble--speech.tail-bottom-left::before {
+  left: 16%;
+  bottom: -13px;
+  border-width: 13px 10px 0 3px;
+  border-color: #1E293B transparent transparent transparent;
+}
+.comic-bubble--speech.tail-bottom-left::after {
+  left: calc(16% + 2px);
+  bottom: -9px;
+  border-width: 10px 8px 0 2px;
+  border-color: #FFFFFF transparent transparent transparent;
+}
+
+.comic-bubble--speech.tail-bottom-right::before {
+  right: 16%;
+  bottom: -13px;
+  border-width: 13px 3px 0 10px;
+  border-color: #1E293B transparent transparent transparent;
+}
+.comic-bubble--speech.tail-bottom-right::after {
+  right: calc(16% + 2px);
+  bottom: -9px;
+  border-width: 10px 2px 0 8px;
+  border-color: #FFFFFF transparent transparent transparent;
+}
+
+.comic-bubble--speech.tail-top-left::before {
+  left: 16%;
+  top: -13px;
+  border-width: 0 10px 13px 3px;
+  border-color: transparent transparent #1E293B transparent;
+}
+.comic-bubble--speech.tail-top-left::after {
+  left: calc(16% + 2px);
+  top: -9px;
+  border-width: 0 8px 10px 2px;
+  border-color: transparent transparent #FFFFFF transparent;
+}
+
+.comic-bubble--speech.tail-top-right::before {
+  right: 16%;
+  top: -13px;
+  border-width: 0 3px 13px 10px;
+  border-color: transparent transparent #1E293B transparent;
+}
+.comic-bubble--speech.tail-top-right::after {
+  right: calc(16% + 2px);
+  top: -9px;
+  border-width: 0 2px 10px 8px;
+  border-color: transparent transparent #FFFFFF transparent;
+}
+
+.comic-bubble--speech.tail-left::before {
+  left: -13px;
+  top: 42%;
+  border-width: 7px 13px 7px 0;
+  border-color: transparent #1E293B transparent transparent;
+}
+.comic-bubble--speech.tail-left::after {
+  left: -9px;
+  top: calc(42% + 1px);
+  border-width: 6px 10px 6px 0;
+  border-color: transparent #FFFFFF transparent transparent;
+}
+
+.comic-bubble--speech.tail-right::before {
+  right: -13px;
+  top: 42%;
+  border-width: 7px 0 7px 13px;
+  border-color: transparent transparent transparent #1E293B;
+}
+.comic-bubble--speech.tail-right::after {
+  right: -9px;
+  top: calc(42% + 1px);
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent #FFFFFF;
+}
+
+/* Kiểu 2: Suy nghĩ */
+.comic-bubble--thought {
+  background: rgba(245, 243, 255, 0.96);
+  color: #312E81;
+  border: 2px dashed #7C3AED;
+  border-radius: 20px;
+  padding: 0.46em 0.76em;
+  box-shadow: 0 5px 14px rgba(124, 58, 237, 0.15);
+}
+
+.comic-bubble--thought .comic-bubble-speaker {
+  background: #DDD6FE;
+  color: #4C1D95;
+}
+
+.comic-bubble--thought::before,
+.comic-bubble--thought::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #F5F3FF;
+  border: 2px solid #7C3AED;
+  pointer-events: none;
+}
+
+.comic-bubble--thought.tail-none::before,
+.comic-bubble--thought.tail-none::after {
+  display: none;
+}
+
+.comic-bubble--thought.tail-bottom-left::before { left: 20%; bottom: -11px; width: 10px; height: 10px; }
+.comic-bubble--thought.tail-bottom-left::after { left: 13%; bottom: -18px; width: 6px; height: 6px; }
+
+.comic-bubble--thought.tail-bottom-right::before { right: 20%; bottom: -11px; width: 10px; height: 10px; }
+.comic-bubble--thought.tail-bottom-right::after { right: 13%; bottom: -18px; width: 6px; height: 6px; }
+
+.comic-bubble--thought.tail-top-left::before { left: 20%; top: -11px; width: 10px; height: 10px; }
+.comic-bubble--thought.tail-top-left::after { left: 13%; top: -18px; width: 6px; height: 6px; }
+
+.comic-bubble--thought.tail-top-right::before { right: 20%; top: -11px; width: 10px; height: 10px; }
+.comic-bubble--thought.tail-top-right::after { right: 13%; top: -18px; width: 6px; height: 6px; }
+
+.comic-bubble--thought.tail-left::before { left: -12px; top: 46%; width: 10px; height: 10px; }
+.comic-bubble--thought.tail-left::after { left: -20px; top: 58%; width: 6px; height: 6px; }
+
+.comic-bubble--thought.tail-right::before { right: -12px; top: 46%; width: 10px; height: 10px; }
+.comic-bubble--thought.tail-right::after { right: -20px; top: 58%; width: 6px; height: 6px; }
+
+/* Kiểu 3: Dẫn chuyện */
+.comic-bubble--narration {
+  background: linear-gradient(135deg, rgba(254, 249, 195, 0.96) 0%, rgba(254, 243, 199, 0.96) 100%);
+  color: #78350F;
+  border: 2px solid #D97706;
+  border-radius: 10px;
+  padding: 0.42em 0.72em;
+  font-style: italic;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.16);
+}
+
+/* ==================== BUBBLE CONTROLS BAR (READER) ==================== */
+.bubble-controls-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--bg-soft-sky) 100%);
+  border: 1.5px solid rgba(139, 92, 246, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bubble-controls-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.bubble-controls-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* ==================== LIBRARY TYPE FILTER BAR ==================== */
+.dialogue-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dialogue-filter-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-soft);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  transition: all 0.16s ease;
+}
+
+.mode-pill:hover {
+  border-color: var(--lavender);
+  color: var(--ink);
+}
+
+.mode-pill.is-active {
+  background: var(--lavender-soft);
+  border-color: var(--lavender);
+  color: #5B21B6;
+}
+
+html[data-theme="night"] .mode-pill.is-active {
+  color: #DDD6FE;
+}
+
+/* ==================== PUBLISH: DIALOGUE MODE SELECTOR ==================== */
+.dialogue-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.dialogue-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-soft);
+  background: var(--bg-cream);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.dialogue-mode-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sky);
+}
+
+.dialogue-mode-card.is-selected {
+  border-color: var(--lavender);
+  background: var(--lavender-soft);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.16);
+}
+
+.dialogue-mode-card.is-selected[data-dialogue-mode="baked-image"] {
+  border-color: var(--sun);
+  background: var(--sun-soft);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+}
+
+.dialogue-mode-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dialogue-mode-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.dialogue-mode-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* ==================== BUBBLE EDITOR (PUBLISH VIEW) ==================== */
+.bubble-editor-pages {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+.bubble-editor-page-tab {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-soft);
+  background: var(--surface);
+  transition: all 0.16s ease;
+}
+
+.bubble-editor-page-tab.is-active {
+  border-color: var(--lavender);
+  background: var(--lavender-soft);
+}
+
+.bubble-editor-page-thumb {
+  width: 48px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-soft);
+}
+
+.bubble-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.bubble-editor-stage-wrap {
+  background: var(--bg-soft-sky);
+  border: 2px dashed rgba(139, 92, 246, 0.35);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.bubble-editor-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.bubble-editor-canvas {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.05);
+  container-type: inline-size;
+}
+
+.bubble-editor-canvas .comic-stage-inner {
+  cursor: crosshair;
+}
+
+.comic-bubble--editable {
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.comic-bubble--editable.is-selected {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  z-index: 12;
+}
+
+.comic-bubble--editable.is-dragging {
+  cursor: grabbing;
+  opacity: 0.92;
+  z-index: 15;
+}
+
+.comic-bubble-order {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.bubble-inspector {
+  background: var(--bg-cream);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bubble-list-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.bubble-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid var(--border-soft);
+  background: var(--surface);
+  text-align: left;
+  font-size: 0.83rem;
+}
+
+.bubble-list-item.is-selected {
+  border-color: var(--coral);
+  background: var(--coral-soft);
+}
+
+@media (max-width: 900px) {
+  .bubble-editor-layout,
+  .dialogue-mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-bubble.is-visible {
+    animation: none;
+  }
+}
