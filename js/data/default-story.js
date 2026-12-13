@@ -6,10 +6,10 @@
 
   /* ============================================================================
    * BỘ TRUYỆN MẪU LOẠI 1: Ảnh không chữ + Bong bóng chat động trên web
-   * Nạp từ thư mục images/cai-mun-nho-cua-vy/: bìa-00.jpg và trang-01.jpg -> trang-22.jpg
+   * Nạp từ thư mục images/cai-mun-nho-cua-vy/: bia-00.jpg và trang-01.jpg -> trang-22.jpg
    * ============================================================================ */
   var vyPageDefs = [
-    { filename: 'cai-mun-nho-cua-vy/bìa-00.jpg', title: 'Trang bìa: Cái Mụn Nhỏ Của Vy', bubbles: [] },
+    { filename: 'cai-mun-nho-cua-vy/bia-00.jpg', title: 'Trang bìa: Cái Mụn Nhỏ Của Vy', bubbles: [] },
     {
       filename: 'cai-mun-nho-cua-vy/trang-01.jpg',
       title: 'Trang 1: Phát hiện bất ngờ trước gương',
@@ -627,8 +627,8 @@
     category: 'life-skills',
     description:
       'Sáng sớm soi gương, Vy bỗng phát hiện một nốt mụn đỏ trên mũi và trở nên rụt rè trong giờ trải nghiệm. Nhờ thí nghiệm bình tưới cây đầy thú vị của cô Lan, Vy khám phá ra bí mật của lỗ chân lông, lý do không được tự ý nặn mụn và học cách yêu thương làn da tuổi dậy thì.',
-    coverFilename: 'cai-mun-nho-cua-vy/bìa-00.jpg',
-    coverUrl: encodeImagePath('cai-mun-nho-cua-vy/bìa-00.jpg'),
+    coverFilename: 'cai-mun-nho-cua-vy/bia-00.jpg',
+    coverUrl: encodeImagePath('cai-mun-nho-cua-vy/bia-00.jpg'),
     totalContentPages: 22,
     pages: vyPages,
     completionBadge: {
@@ -772,10 +772,10 @@
 
   /* ============================================================================
    * BỘ TRUYỆN MẪU LOẠI 2: Ảnh đã có sẵn lời thoại/bong bóng trên tranh
-   * Nạp từ thư mục images/bao-ve-ban-than/: bìa-00.jpg và trang-01.jpg -> trang-15.jpg
+   * Nạp từ thư mục images/bao-ve-ban-than/: bia-00.jpg và trang-01.jpg -> trang-15.jpg
    * ============================================================================ */
   var pageFiles = [
-    { filename: 'bao-ve-ban-than/bìa-00.jpg', title: 'Trang bìa: Cơ thể của bạn – Quyền của bạn' },
+    { filename: 'bao-ve-ban-than/bia-00.jpg', title: 'Trang bìa: Cơ thể của bạn – Quyền của bạn' },
     { filename: 'bao-ve-ban-than/trang-01.jpg', title: 'Trang 1: Chiếc áo chật và những ngượng ngùng' },
     { filename: 'bao-ve-ban-than/trang-02.jpg', title: 'Trang 2: Ranh giới vô hình' },
     { filename: 'bao-ve-ban-than/trang-03.jpg', title: 'Trang 3: Quy tắc đồ bơi (Vùng riêng tư)' },
@@ -813,8 +813,8 @@
     category: 'life-skills',
     description:
       'Đồng hành cùng hai bạn học sinh THCS Minh và An khám phá những thay đổi kỳ diệu của tuổi dậy thì, xây dựng "Vòng tròn an toàn", nhận diện cạm bẫy ngoài đời lẫn trên mạng, và làm chủ Quy tắc 3 bước HÉT - CHẠY - KỂ cùng Tổng đài 111.',
-    coverFilename: 'bao-ve-ban-than/bìa-00.jpg',
-    coverUrl: encodeImagePath('bao-ve-ban-than/bìa-00.jpg'),
+    coverFilename: 'bao-ve-ban-than/bia-00.jpg',
+    coverUrl: encodeImagePath('bao-ve-ban-than/bia-00.jpg'),
     totalContentPages: 15,
     pages: pages,
     completionBadge: {
