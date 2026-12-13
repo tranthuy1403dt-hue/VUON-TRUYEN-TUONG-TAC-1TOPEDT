@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vườn Truyện Tương Tác THCS — Đọc &amp; Khám Phá Kỹ Năng Sống</title>
+  <meta name="description" content="Ứng dụng đọc truyện tranh tương tác (Interactive Digital Storytelling) dành cho học sinh THCS với chế độ chia đôi màn hình, câu hỏi trắc nghiệm, sắp xếp hình ảnh tự chọn, đấu trường kỹ năng và chứng nhận hoàn thành.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stickers.css">
+  <link rel="stylesheet" href="css/bubbles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-root">Chuyển đến nội dung chính</a>
+
+  <!-- Lớp sticker trang trí nền (không che khuất nội dung truyện) -->
+  <div id="bg-sticker-layer" class="bg-sticker-layer" aria-hidden="true"></div>
+  <!-- Lớp pháo giấy chúc mừng -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Thanh điều hướng chính -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-logo" id="nav-brand-btn" aria-label="Về trang chủ Thư viện truyện">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+            <path d="M18 7l2.6 5.3 5.8.8-4.2 4.1 1 5.8L18 20.2 12.8 23l1-5.8-4.2-4.1 5.8-.8L18 7z" fill="#FBBF24" stroke="#D97706" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Vườn Truyện Tương Tác</span>
+          <span class="brand-subtitle">Digital Storytelling THCS</span>
+        </span>
+      </button>
+
+      <nav class="header-nav" aria-label="Thanh công cụ chính">
+        <div class="header-search-box" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="header-search-input" placeholder="Tìm tên truyện, tác giả..." aria-label="Tìm kiếm truyện theo tên hoặc tác giả">
+          <button type="button" class="header-search-clear" id="header-search-clear" aria-label="Xóa từ khóa tìm kiếm" hidden>&times;</button>
+        </div>
+
+        <button type="button" class="nav-btn nav-btn--settings" id="nav-settings-btn" aria-haspopup="dialog" title="Mở bảng Cài đặt giao diện, cỡ chữ &amp; âm thanh">
+          <span aria-hidden="true">⚙️</span>
+          <span>Cài đặt</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung ứng dụng -->
+  <main id="app-root" class="app-root" tabindex="-1"></main>
+
+  <!-- Chân trang -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        🌼 <strong>Vườn Truyện Tương Tác THCS</strong> — Nền tảng đọc truyện tranh kỹ năng sống &amp; Góc lắng nghe học đường (Chạy tĩnh 100%, tương thích GitHub Pages / Netlify).
+      </p>
+      <p class="footer-hotline">
+        🛡️ Ghi nhớ khi cần trợ giúp: <strong>Tổng đài Quốc gia Bảo vệ Trẻ em 111</strong> (Miễn phí 24/7).
+      </p>
+    </div>
+  </footer>
+
+  <!-- Hộp thoại xác nhận chung -->
+  <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2 id="confirm-dialog-title" class="dialog-title">Xác nhận</h2>
+        <button type="button" class="dialog-close" id="confirm-dialog-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <p id="confirm-dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-dialog-cancel">Hủy bỏ</button>
+        <button type="button" class="btn btn-coral" id="confirm-dialog-ok">Xác nhận</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại Sao lưu Xuất / Nhập JSON -->
+  <dialog id="backup-dialog" class="app-dialog" aria-labelledby="backup-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2 id="backup-dialog-title" class="dialog-title">💾 Sao lưu &amp; Khôi phục truyện tự đăng</h2>
+        <button type="button" class="dialog-close" id="backup-dialog-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <p class="dialog-message">
+        Các truyện do học sinh/giáo viên tự đăng (bao gồm ảnh truyện và ảnh câu hỏi riêng) được lưu an toàn trong <strong>IndexedDB</strong> của trình duyệt này. Bạn có thể xuất thành file <code>.json</code> để chia sẻ cho lớp hoặc chuyển sang máy tính khác.
+      </p>
+      <div class="backup-actions-box">
+        <div class="backup-option">
+          <h3>📤 Xuất dữ liệu truyện tự đăng</h3>
+          <p>Tải xuống toàn bộ truyện tự tạo (kèm ảnh và câu hỏi tương tác) thành 1 file JSON.</p>
+          <button type="button" class="btn btn-primary" id="btn-export-json">Xuất file sao lưu (.json)</button>
+        </div>
+        <div class="backup-option">
+          <h3>📥 Nhập dữ liệu từ file JSON</h3>
+          <p>Chọn file <code>.json</code> đã xuất trước đó để nạp thêm truyện vào thư viện.</p>
+          <label class="btn btn-mint file-trigger-btn">
+            <span>Chọn file sao lưu (.json)</span>
+            <input type="file" id="input-import-json" accept=".json,application/json" hidden>
+          </label>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="backup-dialog-done">Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại Thành tích & Huy hiệu -->
+  <dialog id="achievements-dialog" class="app-dialog app-dialog--wide" aria-labelledby="achievements-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2 id="achievements-dialog-title" class="dialog-title">🏆 Bảng Thành Tích &amp; Huy Hiệu</h2>
+        <button type="button" class="dialog-close" id="achievements-dialog-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <p class="dialog-message">Chinh phục các thử thách đọc truyện, xếp hình và lan tỏa điều tích cực để nuôi lớn Vườn Hạt Giống và mở khóa toàn bộ 6 huy hiệu danh dự!</p>
+      <div id="garden-dialog-mount"></div>
+      <div id="achievements-list-mount" class="achievements-grid"></div>
+      <div class="dialog-actions" style="margin-top:16px;justify-content:space-between;">
+        <button type="button" class="btn btn-coral btn-sm" id="btn-reset-all-demo" title="Đặt lại toàn bộ đáp án, sao và huy hiệu về 0 để Ban Giám Khảo chấm điểm (vẫn giữ nguyên truyện tự đăng)">🔄 Reset toàn bộ điểm &amp; đáp án</button>
+        <button type="button" class="btn btn-primary" id="achievements-dialog-done">Tuyệt vời!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại Cẩm nang An toàn & Tổng đài 111 -->
+  <dialog id="safety-dialog" class="app-dialog app-dialog--wide" aria-labelledby="safety-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2 id="safety-dialog-title" class="dialog-title">🛡️ Cẩm Nang An Toàn &amp; Tổng Đài 111</h2>
+        <button type="button" class="dialog-close" id="safety-dialog-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div class="safety-cards-grid">
+        <div class="safety-card safety-card--coral">
+          <h3>📞 Tổng đài Quốc gia 111</h3>
+          <p>Hoạt động <strong>miễn phí 24/7</strong>, bảo mật tuyệt đối trên toàn quốc. Hãy gọi ngay khi em hoặc bạn bè cần được lắng nghe, tư vấn hay bảo vệ.</p>
+        </div>
+        <div class="safety-card safety-card--sky">
+          <h3>🏊 Quy tắc Đồ Bơi</h3>
+          <p>Tất cả vùng được đồ bơi che kín là <strong>bất khả xâm phạm</strong>. Và dù ở bất kỳ đâu trên cơ thể, nếu em thấy khó chịu hay rợn người — trực giác của em luôn đúng!</p>
+        </div>
+        <div class="safety-card safety-card--mint">
+          <h3>⚡ Quy tắc 3 bước: HÉT - CHẠY - KỂ</h3>
+          <p><strong>1. HÉT</strong> thật to để gây chú ý • <strong>2. CHẠY</strong> ngay đến nơi đông người/cửa hàng tiện lợi (sẵn sàng bỏ cặp sách) • <strong>3. KỂ</strong> ngay cho bố mẹ, thầy cô hoặc gọi 111.</p>
+        </div>
+        <div class="safety-card safety-card--sun">
+          <h3>💻 An toàn trên mạng</h3>
+          <p>Trên Internet, <strong>nút Xóa không bao giờ tồn tại</strong>. Tuyệt đối không gửi ảnh riêng tư cho người lạ; bấm ngay <strong>Chặn &amp; Báo cáo</strong> nếu bị quấy rối.</p>
+        </div>
+      </div>
+      <div class="dialog-actions" style="margin-top:18px;">
+        <button type="button" class="btn btn-primary" id="safety-dialog-done">Đã ghi nhớ!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại Cài đặt tổng hợp -->
+  <dialog id="settings-dialog" class="app-dialog" aria-labelledby="settings-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2 id="settings-dialog-title" class="dialog-title">⚙️ Cài đặt ứng dụng</h2>
+        <button type="button" class="dialog-close" id="settings-dialog-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>🌓 Giao diện hiển thị</strong>
+              <span>Chọn nền sáng tươi vui hoặc chế độ tối dịu mắt</span>
+            </div>
+            <div class="settings-segment" role="group" aria-label="Chế độ giao diện">
+              <button type="button" class="seg-btn is-active" id="settings-theme-day">☀️ Sáng</button>
+              <button type="button" class="seg-btn" id="settings-theme-night">🌙 Tối</button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>🔠 Cỡ chữ toàn trang</strong>
+              <span>Tăng hoặc giảm kích thước chữ cho dễ đọc</span>
+            </div>
+            <div class="settings-font-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="settings-font-dec" aria-label="Giảm cỡ chữ">A−</button>
+              <span class="badge badge--sky" id="settings-font-label">100%</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="settings-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="settings-font-reset">Mặc định</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>📖 Tiếng lật trang &amp; hiệu ứng</strong>
+              <span>Phát tiếng lật trang nhẹ và phản hồi đúng/sai</span>
+            </div>
+            <button type="button" class="btn btn-mint btn-sm" id="settings-sfx-toggle">🔊 Đang bật</button>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <strong>🎵 Nhạc nền đọc truyện</strong>
+              <span>Giai điệu nhẹ nhàng, êm dịu khi đọc truyện</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="settings-bgm-toggle">🎵 Đang tắt</button>
+          </div>
+
+          <div class="settings-volume-row">
+            <label for="settings-bgm-volume">🔈 Âm lượng nhạc nền</label>
+            <input type="range" id="settings-bgm-volume" min="5" max="100" step="5" value="45">
+            <span class="badge badge--sun" id="settings-bgm-vol-label">45%</span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-title">🧰 Tiện ích thư viện &amp; học tập</div>
+          <div class="settings-utils-grid">
+            <button type="button" class="btn btn-secondary btn-sm" id="settings-open-achievements">
+              🏆 Thành tích (<span id="settings-star-count">0</span> ⭐)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="settings-open-safety">
+              🛡️ Cẩm nang 111
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="dialog-actions" style="margin-top:16px;">
+        <button type="button" class="btn btn-primary" id="settings-dialog-done">Xong</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại Phóng to trang truyện (Lightbox Zoom + Chuyển trang trực tiếp) -->
+  <dialog id="lightbox-dialog" class="app-dialog app-dialog--lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <div class="lightbox-title-group">
+          <h2 id="lightbox-title" class="lightbox-title">Xem chi tiết trang truyện</h2>
+          <span class="badge badge--sky" id="lightbox-page-counter" hidden>Trang 1 / 1</span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev-top" title="Trang trước (Mũi tên trái)" hidden>← Trước</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next-top" title="Trang sau (Mũi tên phải)" hidden>Sau →</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-toggle-bubbles" title="Ẩn hoặc hiện bong bóng chat" hidden>👁️ Ẩn bong bóng</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-zoom-out" title="Thu nhỏ">➖</button>
+          <span class="badge badge--sun" id="lightbox-zoom-label">100%</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-zoom-in" title="Phóng to">➕</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-zoom-reset">Vừa khung</button>
+          <button type="button" class="btn btn-coral btn-sm" id="lightbox-close">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-side-arrow lightbox-side-arrow--prev" id="lightbox-nav-prev" aria-label="Trang trước" hidden>‹</button>
+        <div class="lightbox-viewport" id="lightbox-viewport">
+          <div class="lightbox-media-wrap" id="lightbox-media-wrap">
+            <div class="lightbox-stage-inner" id="lightbox-stage-inner">
+              <img id="lightbox-img" src="" alt="">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="lightbox-side-arrow lightbox-side-arrow--next" id="lightbox-nav-next" aria-label="Trang sau" hidden>›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Vùng thông báo Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (classic defer, thứ tự phụ thuộc rõ ràng, tương thích file:// và GitHub Pages / Netlify) -->
+  <script defer src="js/utils/helpers.js"></script>
+  <script defer src="js/ui/stickers.js"></script>
+  <script defer src="js/services/audio.js"></script>
+  <script defer src="js/data/default-story.js"></script>
+  <script defer src="js/services/progress.js"></script>
+  <script defer src="js/services/extras.js"></script>
+  <script defer src="js/services/listening.js"></script>
+  <script defer src="js/services/db.js"></script>
+  <script defer src="js/ui/garden-widget.js"></script>
+  <script defer src="js/ui/quiz-widget.js"></script>
+  <script defer src="js/ui/bubble-layer.js"></script>
+  <script defer src="js/ui/bubble-editor.js"></script>
+  <script defer src="js/ui/library-view.js"></script>
+  <script defer src="js/ui/reader-view.js"></script>
+  <script defer src="js/ui/listening-view.js"></script>
+  <script defer src="js/ui/publish-view.js"></script>
+  <script defer src="js/ui/arena-view.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
